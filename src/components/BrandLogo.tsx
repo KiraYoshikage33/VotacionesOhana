@@ -1,6 +1,7 @@
 import { useEdition } from '../lib/edition';
 import { logoNumeral } from '../lib/edition-meta';
 import { numeralPath } from '../lib/numeral-svg';
+import { LOGO_URL } from '../lib/brand';
 
 /**
  * Logo de los premios. Desde la quinta edición lleva detrás el número romano de la edición
@@ -39,7 +40,7 @@ export default function BrandLogo({
           dangerouslySetInnerHTML={{ __html: p.paths }}
         />
       )}
-      <img src="/media/OhanaLogo.webp" alt={alt} className={`relative block w-full ${imgClassName}`} />
+      <img src={LOGO_URL} alt={alt} className={`relative block w-full ${imgClassName}`} />
     </span>
   );
 }

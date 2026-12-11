@@ -4,6 +4,7 @@ import bebasUrl from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.w
 import franklinUrl from '@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2?url';
 import { computeResults, isFinalist, type AdminData } from '../admin';
 import { editionNumber, galaYear, logoNumeral, ordinal, seasonLabel } from '../edition-meta';
+import { LOGO_URL } from '../brand';
 import { mediaUrl } from '../media';
 import { numeralPath } from '../numeral-svg';
 import type { CategoryColor, MediaType, Nominee } from '../types';
@@ -160,7 +161,7 @@ async function dataUrl(url: string) {
 
 /** El HTML completo. `local` = rutas relativas a la carpeta media/ (para el pendrive). */
 export async function deckHtml(plan: DeckPlan, local: boolean) {
-  const [bebas, franklin, logo, trophy] = await Promise.all([dataUrl(bebasUrl), dataUrl(franklinUrl), dataUrl('/media/OhanaLogo.webp'), dataUrl('/media/OhanaTrofeo.webp')]);
+  const [bebas, franklin, logo, trophy] = await Promise.all([dataUrl(bebasUrl), dataUrl(franklinUrl), dataUrl(LOGO_URL), dataUrl('/media/OhanaTrofeo.webp')]);
   const map = new Map(plan.assets.map((a) => [a.url, encodeURI(a.path)]));
   const loc = (u?: string) => (u && local ? map.get(u) ?? u : u);
   const data: DeckData = {

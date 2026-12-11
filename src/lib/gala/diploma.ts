@@ -5,6 +5,7 @@ import bebasUrl from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.w
 import vibesUrl from '@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2?url';
 import franklinUrl from '@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2?url';
 import { numeralPath } from '../numeral-svg';
+import { LOGO_URL } from '../brand';
 
 export const W = 2000;
 export const H = 1414;
@@ -40,7 +41,7 @@ async function toDataUrl(url: string) {
 /** Fuentes y logo en base64 (las imágenes SVG no pueden cargar nada de fuera). */
 export function diplomaAssets() {
   cached ??= (async () => {
-    const [bebas, franklin, vibes, logo] = await Promise.all([toDataUrl(bebasUrl), toDataUrl(franklinUrl), toDataUrl(vibesUrl), toDataUrl('/media/OhanaLogo.webp')]);
+    const [bebas, franklin, vibes, logo] = await Promise.all([toDataUrl(bebasUrl), toDataUrl(franklinUrl), toDataUrl(vibesUrl), toDataUrl(LOGO_URL)]);
     // para poder medir los textos con las mismas fuentes
     await Promise.all(
       [new FontFace('DipVibes', `url(${vibes})`), new FontFace('DipFranklin', `url(${franklin})`, { weight: '100 900' })].map(async (f) => document.fonts.add(await f.load())),
