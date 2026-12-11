@@ -12,7 +12,8 @@
     "test:db": "node scripts/test-db.mjs",
     "import:excel": "python scripts/import_excel.py",
     "vapid": "node scripts/vapid.mjs",
-    "test:push": "node scripts/test-webpush.mjs"
+    "test:push": "node scripts/test-webpush.mjs",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name premios-ohana --branch main --commit-dirty=true"
   },
   "dependencies": {
     "@fontsource-variable/libre-franklin": "^5.2.5",
@@ -33,6 +34,7 @@
     "ffmpeg-static": "^5.2.0",
     "http_ece": "^1.2.1",
     "sharp": "^0.34.1",
+    "supabase": "^3.6.0",
     "tailwindcss": "^4.1.4",
     "typescript": "~5.8.3",
     "vite": "^6.3.3",

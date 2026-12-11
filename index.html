@@ -20,6 +20,11 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Los enlaces de invitación o de cambio de contraseña de Supabase llevan al panel
+      if (/type=(invite|recovery)/.test(location.hash) && !location.pathname.startsWith('/admin'))
+        location.replace('/admin' + location.hash);
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -31,20 +31,23 @@ En demo vale cualquier código de 6 caracteres o más y no se guarda nada.
 | `node scripts/make-icons.mjs "#color"` | Regenera los iconos de la app con otro color |
 | `npm run import:excel` | Convierte el Excel de votos 2025/26 a SQL privado (`supabase/.private/`, no se sube) |
 
-## Puesta en marcha (una sola vez)
+## Dónde está todo
 
-1. **Supabase:** crear proyecto → *Authentication › Sign In / Providers*: desactivar "Allow new users to sign up".
-2. Ejecutar en orden las migraciones de `supabase/migrations/` (SQL Editor o `npx supabase db push`).
-3. Crear tu usuario admin en *Authentication › Users › Add user* y darle permisos:
-   ```sql
-   insert into admins (user_id) select id from auth.users where email = 'TU_EMAIL';
-   ```
-4. (Opcional) Importar la edición 2025/26 con `supabase/.private/import-2025-26.sql`.
-5. `npm run vapid` → guarda las dos claves.
-6. **Cloudflare Pages:** conectar el repo de GitHub. Build command `npm run build`, output `dist`. Variables:
-   - `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_VAPID_PUBLIC_KEY` (texto normal)
-   - `VAPID_PRIVATE_KEY` (secreto) y opcionalmente `VAPID_SUBJECT` (`mailto:...`)
-7. En local, copiar `.env.example` a `.env.local` y rellenarlo.
+- **Web:** https://premios-ohana.pages.dev (Cloudflare Pages, proyecto `premios-ohana`).
+- **Base de datos:** Supabase, cuenta de premiosohana@gmail.com, proyecto «Premios Ohana».
+- **Panel:** https://premios-ohana.pages.dev/admin (entra con premiosohana@gmail.com). Si olvidas la contraseña, hay un enlace en la propia pantalla.
+- Claves privadas solo en tu PC: `.env.local` y `supabase/.private/` (no se suben).
+
+## Publicar cambios
+
+```bash
+npm run deploy          # compila y sube la web a Cloudflare
+npx supabase db push    # aplica migraciones nuevas de supabase/migrations
+```
+
+La web se publica con `npm run deploy` (no se actualiza sola al hacer push a GitHub).
+Las variables de la función de notificaciones están como secretos en Cloudflare
+(`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`).
 
 ## Cada año, desde el panel (`/admin`)
 

@@ -45,6 +45,15 @@ function Login() {
     setBusy(false);
   };
 
+  const forgot = async () => {
+    if (!email) return setError('Escribe tu correo y vuelve a pulsar.');
+    setBusy(true);
+    setError(null);
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/admin` });
+    setError(error ? 'No se ha podido enviar el correo. Prueba en un rato.' : 'Te hemos enviado un correo para cambiar la contraseña.');
+    setBusy(false);
+  };
+
   return (
     <div className="grid min-h-dvh place-items-center bg-[#0f0b14] px-4">
       <div className="pointer-events-none fixed inset-0" aria-hidden="true">
@@ -75,10 +84,52 @@ function Login() {
         <button className="btn-primary mt-6 w-full" disabled={busy}>
           {busy ? 'Entrando…' : 'Entrar'}
         </button>
-        <Link to="/" className="mt-4 block text-center text-sm text-white/40 hover:text-white">
+        <button type="button" onClick={forgot} disabled={busy} className="mt-3 block w-full text-center text-sm text-white/50 hover:text-white">
+          ¿Has olvidado la contraseña?
+        </button>
+        <Link to="/" className="mt-2 block text-center text-sm text-white/40 hover:text-white">
           ← Volver a la web
         </Link>
       </motion.form>
+    </div>
+  );
+}
+
+// Tras abrir el enlace de invitación o de recuperación: elegir contraseña
+function SetPassword({ onDone }: { onDone: () => void }) {
+  const [password, setPassword] = useState('');
+  const [repeat, setRepeat] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (password.length < 8) return setError('Mínimo 8 caracteres.');
+    if (password !== repeat) return setError('Las contraseñas no coinciden.');
+    setBusy(true);
+    setError(null);
+    const { error } = await supabase.auth.updateUser({ password });
+    setBusy(false);
+    if (error) return setError('No se ha podido guardar. Vuelve a abrir el enlace del correo.');
+    history.replaceState(null, '', location.pathname);
+    onDone();
+  };
+
+  return (
+    <div className="grid min-h-dvh place-items-center bg-[#0f0b14] px-4">
+      <form onSubmit={submit} className="relative w-full max-w-sm rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-xl">
+        <img src="/media/OhanaLogo.webp" alt="" className="mx-auto w-28" />
+        <h1 className="mt-4 text-center text-2xl font-extrabold">Elige tu contraseña</h1>
+        <p className="mt-1 text-center text-sm text-white/50">La usarás para entrar al panel</p>
+        <div className="mt-8 space-y-3">
+          <input className="input" type="password" placeholder="Contraseña nueva" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" required />
+          <input className="input" type="password" placeholder="Repítela" value={repeat} onChange={(e) => setRepeat(e.target.value)} autoComplete="new-password" required />
+        </div>
+        {error && <p className="mt-3 text-sm text-red-300">{error}</p>}
+        <button className="btn-primary mt-6 w-full" disabled={busy}>
+          {busy ? 'Guardando…' : 'Guardar y entrar'}
+        </button>
+      </form>
     </div>
   );
 }
@@ -320,12 +371,16 @@ function Panel() {
 export default function Admin() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+  const [needsPassword, setNeedsPassword] = useState(() => /type=(invite|recovery)/.test(location.hash));
 
   useEffect(() => {
     document.title = 'Panel · Premios Ohana';
     if (!isConfigured) return;
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    const { data } = supabase.auth.onAuthStateChange((e, s) => {
+      if (e === 'PASSWORD_RECOVERY') setNeedsPassword(true);
+      setSession(s);
+    });
     return () => data.subscription.unsubscribe();
   }, []);
 
@@ -351,6 +406,7 @@ export default function Admin() {
   }
   if (session === undefined) return <Spinner fullscreen />;
   if (!session) return <Login />;
+  if (needsPassword) return <SetPassword onDone={() => setNeedsPassword(false)} />;
   if (isAdmin === null) return <Spinner fullscreen />;
   if (!isAdmin) {
     return (
