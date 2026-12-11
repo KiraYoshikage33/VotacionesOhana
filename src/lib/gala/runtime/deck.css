@@ -6,7 +6,9 @@
   --gold2: #f2c94c;
   --gold3: #c8901c;
   --gold4: #7a5208;
-  --ink: #12051c;
+  /* tonos oscuros: deck.js los calcula a partir del color de la edición */
+  --ink: #101012;
+  --deep: #070708;
 }
 * {
   box-sizing: border-box;
@@ -17,7 +19,7 @@ html,
 body {
   height: 100%;
   overflow: hidden;
-  background: #07020c;
+  background: var(--deep);
   color: #fff;
   font-family: 'Franklin', 'Segoe UI', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -438,7 +440,7 @@ canvas.layer {
   width: 380px;
   height: 500px;
   border-radius: 36px;
-  border: 6px solid rgb(12 2 20 / 0.92);
+  border: 6px solid color-mix(in srgb, var(--ink) 92%, transparent);
   background: linear-gradient(160deg, var(--c1), var(--c2));
   box-shadow: 0 30px 70px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.25);
   overflow: hidden;
@@ -477,7 +479,7 @@ canvas.layer {
 .card .shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 50%, rgb(8 0 14 / 0.88) 100%);
+  background: linear-gradient(180deg, transparent 50%, color-mix(in srgb, var(--deep) 88%, transparent) 100%);
 }
 .card .label {
   position: absolute;
@@ -514,7 +516,7 @@ canvas.layer {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgb(10 0 18 / 0.55);
+  background: color-mix(in srgb, var(--deep) 55%, transparent);
   backdrop-filter: blur(8px);
   border: 2px solid rgb(255 255 255 / 0.35);
 }
@@ -543,7 +545,7 @@ body:not(.idle) .card .key {
   height: 230px;
   margin: -115px 0 0 -115px;
   border-radius: 50%;
-  background: repeating-radial-gradient(circle, #16061f 0 3px, #24102f 3px 6px);
+  background: repeating-radial-gradient(circle, var(--ink) 0 3px, var(--b950) 3px 6px);
   box-shadow: 0 20px 50px rgb(0 0 0 / 0.5);
   display: grid;
   place-items: center;
@@ -834,7 +836,7 @@ body:not(.idle) .card .key {
   width: 300px;
   height: 300px;
   border-radius: 50%;
-  background: repeating-radial-gradient(circle, #14051c 0 3px, #26112f 3px 6px);
+  background: repeating-radial-gradient(circle, var(--ink) 0 3px, var(--b950) 3px 6px);
   box-shadow: 0 25px 60px rgb(0 0 0 / 0.55);
   display: grid;
   place-items: center;
@@ -1010,7 +1012,7 @@ body:not(.idle) .card .key {
   gap: 6px;
   padding: 8px;
   border-radius: 999px;
-  background: rgb(10 0 18 / 0.55);
+  background: color-mix(in srgb, var(--deep) 55%, transparent);
   backdrop-filter: blur(14px);
   border: 1px solid rgb(255 255 255 / 0.12);
   transition: opacity 0.5s, transform 0.5s var(--ease);

@@ -1,5 +1,5 @@
 // Diplomas de la gala: se dibujan en SVG (con las fuentes dentro) y se pasan a JPG o se imprimen.
-// Mantienen la esencia de los de siempre (arcos morados arriba, «PREMIOS OHANA», logo, categoría,
+// Mantienen la esencia de los de siempre (arcos del color de la edición arriba, «PREMIOS OHANA», logo, categoría,
 // nombre a mano, texto, fecha y firma) con detalles de la edición: su color, el número romano y un sello.
 import bebasUrl from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2?url';
 import vibesUrl from '@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2?url';
@@ -96,11 +96,12 @@ const SERIF = `Georgia, 'Times New Roman', serif`;
 // ------------------------------------------------------------------ diploma
 export function diplomaSvg(category: string, name: string, st: DiplomaStyle, a: DiplomaAssets) {
   const b = st.brand;
-  const ink = '#16081f';
+  // tinta neutra (el logo es negro de origen); los colores salen todos del de la edición
+  const ink = '#111111';
   const dark = mix(b, '#000000', 0.4);
-  const b300 = mix(b, '#ffffff', 0.5);
+  const b300 = mix(b, '#ffffff', 0.55);
   const b400 = mix(b, '#ffffff', 0.32);
-  const pink = mix(b, '#ff70d2', 0.5);
+  const soft = mix(b, '#ffffff', 0.25);
 
   const cat = category.toUpperCase();
   const catSize = fit(cat, 'DipFranklin', 104, 1400, '900');
@@ -129,7 +130,7 @@ export function diplomaSvg(category: string, name: string, st: DiplomaStyle, a: 
     <g ${flip ? `transform="translate(${W} 0) scale(-1 1)"` : ''}>
       <polygon points="0,0 210,0 120,720 320,${H} 0,${H}" fill="url(#side)"/>
       <polygon points="0,150 92,150 30,760 175,${H} 0,${H}" fill="${b400}" opacity=".85"/>
-      <polygon points="0,${H - 420} 120,${H} 0,${H}" fill="${pink}" opacity=".7"/>
+      <polygon points="0,${H - 420} 120,${H} 0,${H}" fill="${soft}" opacity=".75"/>
       <polyline points="210,0 120,720 320,${H}" fill="none" stroke="url(#gold)" stroke-width="6"/>
     </g>`;
 
@@ -170,7 +171,7 @@ export function diplomaSvg(category: string, name: string, st: DiplomaStyle, a: 
 ${num ? `<g transform="translate(${1000 - (num.width * 9) / 2} 330) scale(9)" fill="none" stroke="${b}" stroke-opacity=".05" stroke-width="2.2">${num.paths}</g>` : ''}
 
 ${arc(860, 640, 64, b)}
-${arc(800, 578, 62, pink)}
+${arc(800, 578, 62, soft)}
 ${arc(742, 516, 56, b300)}
 ${arc(905, 690, 5, 'url(#gold)')}
 <rect x="0" y="0" width="${W}" height="22" fill="${b}"/>
@@ -228,7 +229,7 @@ export async function svgToJpeg(svg: string, width = 2480) {
 }
 
 /** Convierte una foto o escaneo de la firma en tinta con fondo transparente. */
-export async function cleanSignature(file: Blob, color = '#16081f') {
+export async function cleanSignature(file: Blob, color = '#111111') {
   const bmp = await createImageBitmap(file);
   const scale = Math.min(1, 900 / bmp.width);
   const c = document.createElement('canvas');

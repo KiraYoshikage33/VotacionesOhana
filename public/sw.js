@@ -1,5 +1,5 @@
 /* Service worker de Premios Ohana: app instalable, funcionamiento sin conexión básico y notificaciones push. */
-const VERSION = 'ohana-v3';
+const VERSION = 'ohana-v4';
 const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/favicon.ico'];
 
 self.addEventListener('install', (event) => {

@@ -36,7 +36,7 @@ function SignaturePad({ onSave, onClose }: { onSave: (png: string) => void; onCl
     g.lineCap = 'round';
     g.lineJoin = 'round';
     g.lineWidth = 6;
-    g.strokeStyle = '#16081f';
+    g.strokeStyle = '#111111';
   }, []);
   const pos = (e: React.PointerEvent) => {
     const r = ref.current!.getBoundingClientRect();

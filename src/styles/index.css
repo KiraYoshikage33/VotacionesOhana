@@ -3,10 +3,11 @@
 
 /*
   Color de la edición: TODO sale de --brand (se cambia desde el panel, cada año uno).
-  El resto de tonos se calcula solo a partir de él.
+  El resto de tonos se calcula solo a partir de él. Este gris neutro solo se ve un instante
+  la primera vez, hasta que llega el color de la edición actual.
 */
 :root {
-  --brand: #6d0ba5;
+  --brand: #2a2a2e;
   --brand-950: color-mix(in oklab, var(--brand), black 62%);
   --brand-900: color-mix(in oklab, var(--brand), black 45%);
   --brand-800: color-mix(in oklab, var(--brand), black 28%);

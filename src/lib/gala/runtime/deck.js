@@ -46,6 +46,8 @@
   var css = document.documentElement.style;
   css.setProperty('--brand', D.brand);
   css.setProperty('--b950', mix(B, BK, 0.62));
+  css.setProperty('--ink', mix(B, BK, 0.86));
+  css.setProperty('--deep', mix(B, BK, 0.93));
   css.setProperty('--b900', mix(B, BK, 0.45));
   css.setProperty('--b800', mix(B, BK, 0.28));
   css.setProperty('--b600', mix(B, WH, 0.12));

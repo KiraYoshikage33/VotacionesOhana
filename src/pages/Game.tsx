@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Confetti from '../components/Confetti';
 import { members } from '../content/site';
+import { LOGO_URL } from '../lib/brand';
 import { mediaUrl } from '../lib/media';
 
 interface Card {
@@ -105,7 +106,11 @@ export default function Game() {
                 transition={{ type: 'spring', stiffness: 260, damping: 22 }}
               >
                 <div className="absolute inset-0 overflow-hidden rounded-xl border border-black/40 shadow-lg transition hover:border-white [backface-visibility:hidden]">
-                  <img src={mediaUrl('CartasDetrasMor.webp')} alt="" className="h-full w-full object-cover" />
+                  {/* reverso de la carta con el color de la edición */}
+                  <div className="grid h-full w-full place-items-center bg-[radial-gradient(120%_90%_at_50%_30%,var(--brand-600),var(--brand-900))]">
+                    <div className="absolute inset-[6%] rounded-lg border border-white/20" />
+                    <img src={LOGO_URL} alt="" className="relative w-[72%] drop-shadow-[0_4px_10px_rgb(0_0_0/0.35)]" />
+                  </div>
                 </div>
                 <div
                   className={`absolute inset-0 overflow-hidden rounded-xl shadow-lg [backface-visibility:hidden] [transform:rotateY(180deg)] ${c.matched ? 'ring-4 ring-gold' : ''}`}
