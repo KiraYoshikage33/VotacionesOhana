@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import BellIcon from './BellIcon';
 import Modal from './Modal';
 import { getPushState, isIOS, isStandalone, subscribePush, unsubscribePush, type PushState } from '../lib/push';
 
@@ -58,10 +59,10 @@ export default function AppButton() {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="relative grid h-11 w-11 place-items-center rounded-full bg-white/10 text-xl backdrop-blur transition hover:bg-white/20"
+        className="group relative grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white backdrop-blur transition hover:bg-white/20"
         aria-label="App y notificaciones"
       >
-        🔔
+        <BellIcon filled={push === 'subscribed'} className="h-[22px] w-[22px] origin-top transition-transform group-hover:animate-[bell_0.8s_ease-in-out]" />
         {showDot && <span className="absolute top-2 right-2 h-2.5 w-2.5 animate-pulse rounded-full bg-gold ring-2 ring-brand" />}
       </button>
 
@@ -77,7 +78,13 @@ export default function AppButton() {
         <div className="mt-6 space-y-3">
           {/* Instalar */}
           <div className="rounded-2xl bg-white/5 p-4">
-            <p className="font-bold">📲 Instalar la app</p>
+            <p className="flex items-center gap-2 font-bold">
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                <path d="M12 7v7m-3-3 3 3 3-3" />
+              </svg>
+              Instalar la app
+            </p>
             {installed ? (
               <p className="mt-1 text-sm text-white/70">Ya la tienes instalada. ¡Bien!</p>
             ) : canInstall ? (
@@ -98,7 +105,9 @@ export default function AppButton() {
 
           {/* Notificaciones */}
           <div className="rounded-2xl bg-white/5 p-4">
-            <p className="font-bold">🔔 Avisos</p>
+            <p className="flex items-center gap-2 font-bold">
+              <BellIcon /> Avisos
+            </p>
             {push === 'ios-needs-install' ? (
               <p className="mt-1 text-sm text-white/70">En iPhone los avisos solo funcionan con la app instalada (paso de arriba). Ábrela desde el icono y vuelve aquí.</p>
             ) : push === 'unsupported' ? (

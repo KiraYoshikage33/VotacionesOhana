@@ -64,7 +64,7 @@ function Status() {
               ⚖️ ¡Hay desempates! Vota aquí
             </Link>
           ) : (
-            <p className="max-w-md text-white/80">La fase final se abrirá muy pronto. Activa los avisos 🔔 para enterarte el primero.</p>
+            <p className="max-w-md text-white/80">La fase final se abrirá muy pronto. Activa los avisos con la campana de arriba para enterarte el primero.</p>
           )}
         </div>
       );

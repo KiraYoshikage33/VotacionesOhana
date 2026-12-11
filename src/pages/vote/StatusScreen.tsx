@@ -7,7 +7,7 @@ import { Panel } from './VoteShell';
 export default function StatusScreen({ edition }: { edition: PublicEdition | null }) {
   const { reload } = useEdition();
   let title = 'Demasiado pronto amigo…';
-  let text = 'La votación aún no está disponible. Activa los avisos 🔔 y te avisamos en cuanto se abra. Mientras tanto, puedes jugar a algo para matar la espera.';
+  let text = 'La votación aún no está disponible. Activa los avisos con la campana de la página principal y te avisamos en cuanto se abra. Mientras tanto, puedes jugar a algo para matar la espera.';
   if (!edition) {
     title = 'Sin edición activa';
     text = 'Ahora mismo no hay ninguna edición en marcha. ¡Vuelve pronto!';
@@ -16,7 +16,7 @@ export default function StatusScreen({ edition }: { edition: PublicEdition | nul
     text =
       edition.open_tiebreaks > 0
         ? 'Estamos con el recuento y hay algún empate que resolver. ¡Tu voto en el desempate cuenta!'
-        : 'Estamos haciendo el recuento. La fase final se abrirá muy pronto: activa los avisos 🔔 para enterarte.';
+        : 'Estamos haciendo el recuento. La fase final se abrirá muy pronto: activa los avisos con la campana de la página principal para enterarte.';
   } else if (edition.phase === 'finalizada') {
     title = 'Fin de la votación';
     text = '¡Gracias por participar! Los ganadores se desvelarán en la gala. Permanece atento.';
