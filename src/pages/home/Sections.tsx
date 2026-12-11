@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import LoopVideo from '../../components/LoopVideo';
 import Reveal from '../../components/Reveal';
 import YouTubeCard from '../../components/YouTubeCard';
+import Trophy3D from '../../components/Trophy3D';
 import { useLightbox } from '../../components/Lightbox';
 import { aboutClips, group, lastGala, members, mvpWinners } from '../../content/site';
 import { mediaUrl } from '../../lib/media';
@@ -224,14 +225,10 @@ export function LastGala() {
 /* ------------------------------------------------------------------ Ganadores MVP */
 export function Winners() {
   const open = useLightbox();
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const trophyY = useTransform(scrollYProgress, [0, 1], [120, -80]);
-  const trophyRotate = useTransform(scrollYProgress, [0, 1], [-6, 6]);
   const known = mvpWinners.filter((w) => w.name).length;
 
   return (
-    <section id="ganadores" ref={ref} className="relative overflow-hidden bg-brand py-20 sm:py-28">
+    <section id="ganadores" className="relative overflow-hidden bg-brand py-20 sm:py-28">
       <div className="pointer-events-none absolute top-1/2 left-1/2 h-[60vmax] w-[60vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/10 blur-[120px]" aria-hidden="true" />
       <div className="relative mx-auto max-w-5xl px-6 text-center">
         <Reveal>
@@ -271,13 +268,7 @@ export function Winners() {
           </div>
         </div>
 
-        <motion.img
-          src="/media/OhanaTrofeo.webp"
-          alt="Trofeo Ohana"
-          style={{ y: trophyY, rotate: trophyRotate }}
-          className="mx-auto mt-16 w-[min(60vw,260px)] drop-shadow-[0_30px_50px_rgba(0,0,0,0.45)]"
-          loading="lazy"
-        />
+        <Trophy3D />
       </div>
     </section>
   );
