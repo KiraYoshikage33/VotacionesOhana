@@ -1,7 +1,7 @@
 import { useEdition } from '../lib/edition';
 import { logoNumeral } from '../lib/edition-meta';
 import { numeralPath } from '../lib/numeral-svg';
-import { LOGO_URL } from '../lib/brand';
+import { LOGO_AXIS, LOGO_URL } from '../lib/brand';
 
 /**
  * Logo de los premios. Desde la quinta edición lleva detrás el número romano de la edición
@@ -32,7 +32,8 @@ export default function BrandLogo({
       {p && (
         <svg
           viewBox={`${-stroke} ${-stroke} ${p.width + stroke * 2} ${100 + stroke * 2}`}
-          className={`brand-numeral pointer-events-none absolute top-[-6%] left-1/2 h-[112%] -translate-x-1/2 overflow-visible ${draw ? 'brand-numeral-draw' : ''}`}
+          style={{ left: LOGO_AXIS }}
+          className={`brand-numeral pointer-events-none absolute top-[-6%] h-[112%] -translate-x-1/2 overflow-visible ${draw ? 'brand-numeral-draw' : ''}`}
           fill="none"
           stroke="white"
           strokeWidth={stroke}

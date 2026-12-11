@@ -4,7 +4,7 @@ import bebasUrl from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.w
 import franklinUrl from '@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2?url';
 import { computeResults, isFinalist, type AdminData } from '../admin';
 import { editionNumber, galaYear, logoNumeral, ordinal, seasonLabel } from '../edition-meta';
-import { LOGO_URL } from '../brand';
+import { LOGO_AXIS, LOGO_URL } from '../brand';
 import { mediaUrl } from '../media';
 import { numeralPath } from '../numeral-svg';
 import type { CategoryColor, MediaType, Nominee } from '../types';
@@ -187,6 +187,7 @@ export async function deckHtml(plan: DeckPlan, local: boolean) {
 @font-face{font-family:'Franklin';src:url(${franklin}) format('woff2');font-weight:100 900;font-display:block}
 </style>
 <style>${deckCss}</style>
+<style>.logo svg{left:${LOGO_AXIS}}</style>
 </head>
 <body>
 <script type="application/json" id="deck-data">${json}</script>

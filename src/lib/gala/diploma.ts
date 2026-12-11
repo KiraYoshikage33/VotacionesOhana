@@ -5,7 +5,7 @@ import bebasUrl from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.w
 import vibesUrl from '@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2?url';
 import franklinUrl from '@fontsource-variable/libre-franklin/files/libre-franklin-latin-wght-normal.woff2?url';
 import { numeralPath } from '../numeral-svg';
-import { LOGO_URL } from '../brand';
+import { LOGO_AXIS_PX, LOGO_URL } from '../brand';
 
 export const W = 2000;
 export const H = 1414;
@@ -181,7 +181,7 @@ ${side(true)}
 <rect x="830" y="130" width="340" height="5" fill="${b}"/>
 <text x="1000" y="296" text-anchor="middle" font-family="DipBebas" font-size="200" letter-spacing="6" fill="url(#title)">OHANA ${esc(st.year)}</text>
 
-${num ? `<g transform="translate(${1000 - numW / 2} ${logoY - numH * 0.06}) scale(${numK})" fill="none" stroke="url(#goldV)" stroke-width="6">${num.paths}</g>` : ''}
+${num ? `<g transform="translate(${1000 - logoW / 2 + (LOGO_AXIS_PX / 553) * logoW - numW / 2} ${logoY - numH * 0.06}) scale(${numK})" fill="none" stroke="url(#goldV)" stroke-width="6">${num.paths}</g>` : ''}
 <image href="${a.logo}" xlink:href="${a.logo}" x="${1000 - logoW / 2}" y="${logoY}" width="${logoW}" height="${logoH}" filter="url(#ink)"/>
 
 <text x="1000" y="${logoY + logoH + 128}" text-anchor="middle" font-family="DipFranklin" font-weight="900" font-size="${catSize}" letter-spacing="3" fill="${ink}">${esc(cat)}</text>
