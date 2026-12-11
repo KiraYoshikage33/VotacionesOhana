@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { createEdition, deleteEdition, setCurrentEdition, updateEdition } from '../../lib/admin';
 import { applyTheme, THEME_PRESETS } from '../../lib/theme';
 import type { Edition } from '../../lib/types';
@@ -126,13 +127,19 @@ function EditCurrent({ e }: { e: Edition }) {
 
 function NewEdition() {
   const { editions, setEditionId, reloadEditions, toast } = useAdmin();
-  const year = new Date().getFullYear();
+  // Propone el año siguiente a la edición más reciente (2025-26 -> 2026/27)
+  const lastYear = Math.max(0, ...editions.map((e) => Number(e.slug.match(/^(\d{4})/)?.[1] ?? 0)));
+  const year = lastYear ? lastYear + 1 : new Date().getFullYear();
   const [name, setName] = useState(`Premios Ohana ${year}/${String(year + 1).slice(2)}`);
   const [color, setColor] = useState('#1d3fa8');
   const [copyFrom, setCopyFrom] = useState(editions[0]?.id ?? '');
   const [copyNominees, setCopyNominees] = useState(false);
   const [copyVoters, setCopyVoters] = useState(true);
   const [busy, setBusy] = useState(false);
+  const { hash, key } = useLocation();
+  useEffect(() => {
+    if (hash === '#nueva') document.getElementById('nueva')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [hash, key]);
   const slug = name.match(/(\d{4})\D+(\d{2,4})/)?.slice(1, 3).join('-') ?? name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
   const create = async () => {
@@ -151,7 +158,7 @@ function NewEdition() {
 
   return (
     <Card>
-      <p className="mb-5 text-xs font-bold tracking-widest text-white/45 uppercase">Nueva edición</p>
+      <p id="nueva" className="mb-5 scroll-mt-6 text-xs font-bold tracking-widest text-white/45 uppercase">Nueva edición</p>
       <div className="space-y-4">
         <input className="input" value={name} onChange={(e) => setName(e.target.value)} />
         <div>

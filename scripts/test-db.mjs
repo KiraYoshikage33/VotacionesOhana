@@ -132,6 +132,13 @@ assert.equal((await q(`select * from voters`)).length, 2);
 // El panel lee y escribe las tablas directamente
 for (const t of ['editions', 'categories', 'nominees', 'voters', 'ballots', 'ballot_entries', 'tiebreaks', 'tiebreak_votes', 'push_subscriptions', 'push_log', 'admins']) await q(`select 1 from ${t} limit 1`);
 await q(`update editions set name = name`);
+{ // "+ Nueva edición" desde el panel: edición, categorías y votantes copiados
+  const ne = await one(`insert into editions (slug, name, phase, theme_color) values ('2099-00', 'Nueva', 'cerrada', '#1d3fa8') returning id`);
+  await q(`insert into categories (edition_id, position, name) select $1, position, name from categories where edition_id = $2`, [ne.id, ed.id]);
+  await q(`insert into voters (edition_id, name, position, code) values ($1, 'Copia', 0, 'ZZZZ-9999')`, [ne.id]);
+  assert.ok((await one(`select count(*)::int n from categories where edition_id = $1`, [ne.id])).n > 0);
+  await q(`delete from editions where id = $1`, [ne.id]);
+}
 await db.exec(`set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000002';`);
 await q(`update editions set name = 'hack'`);
 await db.exec(`reset role`);

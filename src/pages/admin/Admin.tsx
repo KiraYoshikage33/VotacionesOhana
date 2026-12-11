@@ -171,6 +171,13 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             </option>
           ))}
         </select>
+        <Link
+          to="/admin/ediciones#nueva"
+          onClick={onNavigate}
+          className="mt-2 block rounded-xl border border-dashed border-white/15 px-3 py-2 text-center text-xs font-semibold text-white/60 transition hover:border-white/40 hover:text-white"
+        >
+          + Nueva edición
+        </Link>
       </label>
 
       <nav className="flex flex-col gap-1">
