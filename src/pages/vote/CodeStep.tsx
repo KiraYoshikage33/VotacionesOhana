@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import BrandLogo from '../../components/BrandLogo';
 import { useState, type FormEvent } from 'react';
 import { ERROR_TEXT, isDemo, login } from '../../lib/api';
 import type { LoginResult } from '../../lib/types';
@@ -38,7 +39,7 @@ export default function CodeStep({ onSuccess, title = 'Introduce tu código pers
 
   return (
     <Panel className="text-center">
-      <img src="/media/OhanaLogo.webp" alt="" className="mx-auto mb-4 w-40" />
+      <BrandLogo className="mx-auto mb-4 w-40" />
       <h1 className="text-2xl font-extrabold sm:text-3xl">{title}</h1>
       <p className="mt-2 text-white/70">Es el código que te ha dado la organización. Es solo tuyo: no se lo pases a nadie.</p>
       <form onSubmit={submit} className="mt-8">

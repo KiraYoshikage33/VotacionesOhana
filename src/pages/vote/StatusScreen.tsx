@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import BrandLogo from '../../components/BrandLogo';
 import Countdown from '../../components/Countdown';
 import { useEdition } from '../../lib/edition';
 import type { PublicEdition } from '../../lib/types';
@@ -24,7 +25,7 @@ export default function StatusScreen({ edition }: { edition: PublicEdition | nul
 
   return (
     <Panel className="text-center">
-      <img src="/media/OhanaLogo.webp" alt="" className="mx-auto mb-6 w-44" />
+      <BrandLogo className="mx-auto mb-6 w-44" />
       <h1 className="text-3xl font-extrabold uppercase sm:text-4xl">{title}</h1>
       <p className="mx-auto mt-4 max-w-md text-white/80">{text}</p>
       {edition?.phase === 'cerrada' && edition.opens_at && new Date(edition.opens_at) > new Date() && (

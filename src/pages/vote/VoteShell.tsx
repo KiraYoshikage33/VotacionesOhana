@@ -1,4 +1,5 @@
 import { motion } from 'motion/react';
+import BrandLogo from '../../components/BrandLogo';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -15,7 +16,7 @@ export default function VoteShell({ children, top, wide = false }: { children: R
         style={{ paddingTop: 'max(1rem, env(safe-area-inset-top))' }}
       >
         <Link to="/" className="flex shrink-0 items-center gap-2 rounded-full py-1 pr-3 transition hover:bg-white/10" aria-label="Volver al inicio">
-          <img src="/media/OhanaLogo.webp" alt="" className="h-9 w-auto" />
+          <BrandLogo className="w-11" draw={false} />
           <span className="hidden text-sm font-bold tracking-[0.25em] sm:inline">OHANA</span>
         </Link>
         <div className="min-w-0 flex-1">{top}</div>

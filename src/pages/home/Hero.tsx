@@ -1,4 +1,5 @@
 import { motion, useScroll, useSpring, useTransform } from 'motion/react';
+import BrandLogo from '../../components/BrandLogo';
 import { useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Countdown from '../../components/Countdown';
@@ -132,14 +133,14 @@ export default function Hero() {
         >
           {edition?.name ?? 'Premios Ohana'}
         </motion.p>
-        <motion.img
-          src="/media/OhanaLogo.webp"
-          alt="Premios Ohana"
+        <motion.div
           className="w-[min(78vw,420px)] drop-shadow-[0_20px_60px_rgba(0,0,0,0.35)]"
           initial={{ opacity: 0, scale: 0.85, y: 30 }}
           animate={{ opacity: 1, scale: 1, y: [0, -10, 0] }}
           transition={{ opacity: { duration: 1 }, scale: { duration: 1.2, ease: [0.16, 1, 0.3, 1] }, y: { duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 1.2 } }}
-        />
+        >
+          <BrandLogo className="w-full" alt="Premios Ohana" />
+        </motion.div>
         <motion.div className="mt-8" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.8 }}>
           <Status />
         </motion.div>

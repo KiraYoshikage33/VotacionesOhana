@@ -134,3 +134,25 @@
   60% { transform: rotate(8deg); }
   80% { transform: rotate(-4deg); }
 }
+
+/* Número romano de la edición detrás del logo (desde la quinta: V) */
+.brand-numeral {
+  stroke-opacity: 0.55;
+  filter: drop-shadow(0 0 18px rgb(255 255 255 / 0.25));
+}
+.brand-numeral-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: numeral-draw 2.2s cubic-bezier(0.65, 0, 0.35, 1) 0.4s forwards;
+}
+@keyframes numeral-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-numeral-draw path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

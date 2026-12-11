@@ -1,4 +1,5 @@
 import type { Session } from '@supabase/supabase-js';
+import BrandLogo from '../../components/BrandLogo';
 import { AnimatePresence, motion } from 'motion/react';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
@@ -14,6 +15,8 @@ import Voters from './Voters';
 import Notifications from './Notifications';
 import Editions from './Editions';
 import Tiebreaks from './Tiebreaks';
+import Gala from './Gala';
+import Diplomas from './Diplomas';
 
 // ------------------------------------------------------------------ contexto
 interface Ctx {
@@ -26,7 +29,7 @@ interface Ctx {
   toast: (msg: string, kind?: 'ok' | 'error') => void;
   live: boolean;
 }
-const AdminCtx = createContext<Ctx>(null as unknown as Ctx);
+export const AdminCtx = createContext<Ctx>(null as unknown as Ctx);
 export const useAdmin = () => useContext(AdminCtx);
 
 // ------------------------------------------------------------------ login
@@ -65,7 +68,7 @@ function Login() {
         animate={{ opacity: 1, y: 0 }}
         className="relative w-full max-w-sm rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-xl"
       >
-        <img src="/media/OhanaLogo.webp" alt="" className="mx-auto w-28" />
+        <BrandLogo className="mx-auto w-28" />
         <h1 className="mt-4 text-center text-2xl font-extrabold">Panel de la organización</h1>
         <p className="mt-1 text-center text-sm text-white/50">Solo para administradores</p>
         <div className="mt-8 space-y-3">
@@ -118,7 +121,7 @@ function SetPassword({ onDone }: { onDone: () => void }) {
   return (
     <div className="grid min-h-dvh place-items-center bg-[#0f0b14] px-4">
       <form onSubmit={submit} className="relative w-full max-w-sm rounded-3xl border border-white/10 bg-white/5 p-8 shadow-2xl backdrop-blur-xl">
-        <img src="/media/OhanaLogo.webp" alt="" className="mx-auto w-28" />
+        <BrandLogo className="mx-auto w-28" />
         <h1 className="mt-4 text-center text-2xl font-extrabold">Elige tu contraseña</h1>
         <p className="mt-1 text-center text-sm text-white/50">La usarás para entrar al panel</p>
         <div className="mt-8 space-y-3">
@@ -141,6 +144,8 @@ const NAV = [
   { to: '/admin/categorias', label: 'Categorías y nominados', icon: '🗂️' },
   { to: '/admin/votantes', label: 'Votantes y códigos', icon: '🔑' },
   { to: '/admin/desempates', label: 'Desempates', icon: '⚖️' },
+  { to: '/admin/gala', label: 'Presentación de la gala', icon: '🎬' },
+  { to: '/admin/diplomas', label: 'Diplomas', icon: '📜' },
   { to: '/admin/avisos', label: 'Notificaciones', icon: '🔔' },
   { to: '/admin/ediciones', label: 'Ediciones y color', icon: '🎨' },
 ];
@@ -151,7 +156,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col gap-6 p-5">
       <Link to="/" className="flex items-center gap-3" onClick={onNavigate}>
-        <img src="/media/OhanaLogo.webp" alt="" className="h-10" />
+        <BrandLogo className="w-12 shrink-0" slug={data?.edition.slug ?? null} draw={false} />
         <div>
           <p className="text-sm font-extrabold tracking-[0.2em]">OHANA</p>
           <p className="text-[11px] text-white/45">Panel de la organización</p>
@@ -342,6 +347,8 @@ function Panel() {
                   <Route path="categorias" element={<Categories />} />
                   <Route path="votantes" element={<Voters />} />
                   <Route path="desempates" element={<Tiebreaks />} />
+                  <Route path="gala" element={<Gala />} />
+                  <Route path="diplomas" element={<Diplomas />} />
                   <Route path="avisos" element={<Notifications />} />
                   <Route path="ediciones" element={<Editions />} />
                 </Routes>

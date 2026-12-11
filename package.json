@@ -17,8 +17,11 @@
   },
   "dependencies": {
     "@fontsource-variable/libre-franklin": "^5.2.5",
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/great-vibes": "^5.3.1",
     "@supabase/supabase-js": "^2.49.4",
     "exceljs": "^4.4.0",
+    "fflate": "^0.8.4",
     "motion": "^12.9.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

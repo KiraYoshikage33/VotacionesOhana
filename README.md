@@ -57,6 +57,10 @@ Las variables de la función de notificaciones están como secretos en Cloudflar
 4. **Inicio:** abrir fase 1 → cerrar y calcular finalistas (los empates crean un desempate automáticamente) → abrir la final → cerrar.
 5. **Resultados:** tablas como el Excel, en directo, y descarga a `.xlsx`.
 6. **Notificaciones:** plantillas listas para cada momento (lanzamiento, fases, empates…).
+7. **Presentación de la gala:** se monta sola con los finalistas, sus fotos, vídeos y audios, y un botón para ver los que se quedaron fuera. «Guardar en el pendrive» crea una carpeta con `Presentación.html` y `media/`: en cualquier ordenador basta con abrirla en Chrome o Edge, sin internet. Los ganadores solo van dentro si se activa la opción.
+8. **Diplomas:** uno por categoría con el ganador puesto; se añade la firma (foto o a mano) y se descargan en JPG o se imprimen.
+
+Desde la quinta edición (2026/27) el logo lleva detrás el número romano de la edición en contorno blanco (V, VI…). Sale solo según la edición actual.
 
 ## Privacidad
 
