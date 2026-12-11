@@ -40,43 +40,44 @@ export default function Header() {
       style={{ paddingTop: `max(${scrolled ? '0.5rem' : '1rem'}, env(safe-area-inset-top))` }}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6">
-        <div ref={ref} className="relative flex items-center">
-          {/* La "O" de OHANA es el botón del menú */}
-          <button
-            onClick={() => setOpen((o) => !o)}
-            className={`relative z-10 grid place-items-center rounded-full bg-ink shadow-lg transition-all duration-500 hover:bg-[#555] ${
-              scrolled ? 'h-11 w-11' : 'h-14 w-14'
+        <div ref={ref} className="relative">
+          {/* La "O" de OHANA es el botón del menú: un círculo con la altura de la O de la fuente
+              (0,77 em), a la altura de las mayúsculas y con el mismo hueco que habría entre O y H. */}
+          <div
+            className={`flex items-start leading-none font-medium tracking-tight transition-[font-size,color] duration-500 ${
+              scrolled ? 'text-[44px] text-white' : 'text-[58px] text-ink'
             }`}
-            aria-expanded={open}
-            aria-label="Abrir menú"
           >
-            <span className="relative block h-4 w-5">
-              {[0, 1, 2].map((i) => (
-                <motion.span
-                  key={i}
-                  className="absolute left-0 h-0.5 w-5 rounded bg-white"
-                  style={{ top: `${i * 7}px` }}
-                  animate={
-                    open
-                      ? i === 1
-                        ? { opacity: 0 }
-                        : { rotate: i === 0 ? 45 : -45, y: i === 0 ? 7 : -7 }
-                      : { rotate: 0, y: 0, opacity: 1 }
-                  }
-                />
-              ))}
-            </span>
-          </button>
-          <Link
-            to="/"
-            className={`-ml-0.5 font-medium tracking-tight text-ink transition-all duration-500 ${
-              scrolled ? 'text-[44px] leading-none text-white' : 'text-[58px] leading-none'
-            }`}
-            style={{ fontStretch: '90%' }}
-            aria-label="Premios Ohana, inicio"
-          >
-            HANA
-          </Link>
+            <button
+              onClick={() => setOpen((o) => !o)}
+              className={`relative mt-[0.1em] grid size-[0.77em] shrink-0 place-items-center rounded-full shadow-[0_0.06em_0.2em_rgb(0_0_0/0.25)] transition-colors duration-500 before:absolute before:-inset-2 before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
+                scrolled ? 'bg-white hover:bg-white/85' : 'bg-ink hover:bg-[#4a4a4a]'
+              }`}
+              aria-expanded={open}
+              aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+            >
+              <span className="relative block h-[0.28em] w-[0.34em]">
+                {[0, 1, 2].map((i) => (
+                  <motion.span
+                    key={i}
+                    className={`absolute left-0 h-[0.042em] w-full rounded-full transition-colors duration-500 ${scrolled ? 'bg-ink' : 'bg-white'}`}
+                    style={{ top: `calc(${i * 50}% - 0.021em)` }}
+                    animate={
+                      open
+                        ? i === 1
+                          ? { opacity: 0, scaleX: 0.3 }
+                          : { rotate: i === 0 ? 45 : -45, y: i === 0 ? '0.14em' : '-0.14em' }
+                        : { rotate: 0, y: 0, opacity: 1, scaleX: 1 }
+                    }
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  />
+                ))}
+              </span>
+            </button>
+            <Link to="/" className="ml-[0.01em]" aria-label="Premios Ohana, inicio">
+              HANA
+            </Link>
+          </div>
 
           <AnimatePresence>
             {open && (
