@@ -1,0 +1,76 @@
+{
+  "slug": "2025-26",
+  "name": "Premios Ohana 2025/26",
+  "phase": "finalizada",
+  "gala_date": "2026-04-04",
+  "trailer_url": "https://www.youtube.com/watch?v=Rbh3yl71kW8",
+  "voters": ["Eric", "Mario", "Lorenzo", "GoldHugo", "Hugofriki", "Aarón", "Alfonso", "Ángel", "Sergio", "Diex"],
+  "categories": [
+    { "name": "Momento del año", "color": "lila", "nominees": [
+      ["Dibujo Ángel DyD", "Dibujo", true], ["Ángel muerte karts", "Karts"], ["Pelotazo Adonay", "Pelotazo", true], ["Planchazo Lorenzo", "Planchazo"],
+      ["Te voy a bajar el aura", "Aura"], ["Loco Tiger Lamine Yamal a 356 Km/h", "Tiger"], ["Hugofriki dedo al bus", "Dedo bus", true], ["Inventario Ángel DyD", "Inventario", true] ] },
+    { "name": "Evento del año", "color": "lila", "nominees": [
+      ["Velada", "Velada", true], ["Cumple tortis Perico Mario Alfonso", "Tortis", true], ["Karts Cumple Aarón", "Karts"], ["Ruleta garaje", "Ruleta"],
+      ["Liguilla PES", "Liguilla", true], ["Ahana Mario Party", "Ahana"], ["DyD", "DyD"], ["Halloween", "Halloween", true] ] },
+    { "name": "Meme del año", "color": "verde", "nominees": [
+      ["Rana mágica", "Rana", false, "video", "RanaMagica.mp4", "RanaMagicaFoto.webp"], ["Lince", "Lince", true, "video", "Lince.mp4", "LinceFoto.webp"],
+      ["Ghibli", "Ghibli", false, "image", "Verias.webp"], ["Portátil Ángel", "Angel", false, "image", "PortatilAngel.webp"],
+      ["Monos", "Monos", false, "video", "Monos.mp4", "MonosFoto.webp"], ["Máquina voladora", "Maquina", true, "image", "MaquinaVoladora.webp"],
+      ["Perro AE", "Perro", true, "video", "PerroAe.mp4", "PerroAeFoto.webp"], ["Santa Pola", "Cama", true, "image", "SantaPola.webp"] ] },
+    { "name": "Palabra del año", "color": "lila", "nominees": [
+      ["Harold", "Harold", true], ["Calcetines largos Nike", "Calcetines", true], ["Cariño", "Cariño"], ["Eing", "Eing", true],
+      ["Soy Diddy y maté a Tupac", "Diddy"], ["Aurilla", "Aurilla"], ["Eso bom bom", "Bombom"], ["Quesazo", "Quesazo", true] ] },
+    { "name": "Kebab del año", "color": "lila", "nominees": [
+      ["Marzo: Ohana", "Marzo", true], ["Junio: Vuelta Italia", "Junio"], ["Julio: Velada", "Julio", true], ["Septiembre: Ni idea", "Septiembre"],
+      ["Noviembre: Luces Centro", "Noviembre"], ["Diciembre: Gorros Navidad", "Diciembre"], ["Enero: PES Ruleta", "Enero", true], ["Febrero: Casa Hugofriki", "Febrero", true] ] },
+    { "name": "Vídeo del año", "color": "verde", "nominees": [
+      ["Telefonillo", "Telefonillo", true, "video", "Telefonillo.mp4", "TelefonilloFoto.webp"], ["Eructo Lorenzo", "Eructo", false, "video", "LorenzoEructo.mp4", "LorenzoEructoFoto.webp"],
+      ["Pelos a barrer", "Zambia", false, "video", "PelosBarrer.mp4", "PelosBarrerFoto.webp"], ["Sofá GoldHugo", "Hugo", false, "video", "GoldSofa.mp4", "GoldSofaFoto.webp"],
+      ["Sofá Mario", "Mario", false, "video", "MarioSofa.mp4", "MarioSofaFoto.webp"], ["Locura en la Velada", "Velada", true, "video", "VeladaLocura.mp4", "VeladaLocuraFoto.webp"],
+      ["Tung", "Tung", true, "video", "Tung.mp4", "TungFoto.webp"], ["Tortilla GoldHugo", "Tortilla", true, "video", "GoldTortilla.mp4", "GoldTortillaFoto.webp"] ] },
+    { "name": "Foto del año", "color": "verde", "nominees": [
+      ["Pelo Zambia", "Pelos", true, "image", "ZambiaPelo.webp"], ["Armario", "Armario", true, "image", "Armario.webp"], ["PES", "PES", false, "image", "Pes.webp"],
+      ["Caída", "Caida", false, "image", "Caida.webp"], ["Abracito", "Abrazo", false, "image", "Abracito.webp"], ["Bus", "Bus", false, "image", "Bus.webp"],
+      ["Leche", "Leche", true, "image", "Leche.webp"], ["Paces en la Velada", "Paces", true, "image", "VeladaAmor.webp"] ] },
+    { "name": "Lugar del año", "color": "lila", "nominees": [
+      ["Casa Ángel", "C. Angel", true], ["Amor Real Kebab", "Amor Keba"], ["Casa Aarón", "C. Aaron", true], ["Oskar", "Oskar"],
+      ["Casa Hugofriki", "C. Hugofriki"], ["Karting", "Karting", true], ["Milano", "Milano"], ["Islazul", "Islazul", true] ] },
+    { "name": "Huevo del año", "color": "verde", "nominees": [
+      ["Eric", "Eric", false, "image", "Eric.webp"], ["Mario", "Mario", true, "image", "Mario.webp"], ["GoldHugo", "Hugo", false, "image", "Hugo.webp"],
+      ["Hugofriki", "Hugofriki", false, "image", "Hugofriki.webp"], ["Lorenzo", "Lorenzo", true, "image", "Lorenzo.webp"], ["Aarón", "Aaron", true, "image", "Aaron.webp"],
+      ["Alfonso", "Alfonso", false, "image", "Alfonso.webp"], ["Ángel", "Angel", true, "image", "Angel.webp"] ] },
+    { "name": "Hueveada del año", "color": "lila", "nominees": [
+      ["Hormigas en casa", "Hormigas", true], ["Muñequitos de barro", "Barro"], ["Sigue esperando", "Sigue"], ["No tengo zapatillas de fútbol", "Zapatillas", true],
+      ["Es de noche", "Noche", true], ["Asetto Corsa", "Asetto"], ["No están mis padres", "No estan"], ["Mis padres no me dejan", "Padres", true] ] },
+    { "name": "Mensaje del año", "color": "verde", "nominees": [
+      ["Almóndigas", "Almondigas", false, "image", "Almondigas.webp"], ["Preguntar", "Preguntar", true, "image", "Preguntar.webp"],
+      ["Vinicius", "Bombom", false, "image", "Vinicius.webp"], ["Cerveza de limón", "Limon", false, "image", "CervezaLimon.webp"],
+      ["Letras", "Letras", false, "image", "Letras.webp"], ["Qué importante", "Importante", true, "image", "QueImportante.webp"],
+      ["Hora de stickers", "Hora stickers", true, "image", "HoraStickers.webp"], ["MMORPG", "Mmorpg", true, "image", "Mmorpg.webp"] ] },
+    { "name": "Sticker del año", "color": "verde", "nominees": [
+      ["Pou número", "Pou numero", false, "image", "Pou.webp"], ["Huevo", "Huevo", true, "image", "Huevo.webp"],
+      ["Culete", "Culo", true, "video", "Culetew.mp4", "Culete.webp"], ["Mono", "Mono", true, "video", "Monow.mp4", "Mono.webp"],
+      ["Perro", "Perro", false, "video", "Perrow.mp4", "Perro.webp"], ["Huevo dorado", "Dorado", true, "image", "GoldHuevo.webp"],
+      ["Ruina", "Ruina", false, "image", "Ruina.webp"], ["Pou triste", "Triste", false, "image", "PouTriste.webp"] ] },
+    { "name": "Server del año", "color": "lila", "in_phase1": false, "nominees": [
+      ["ZetaCraft 2", "ZetaCraft 2", true], ["Survival Hardcore", "Hardcore", true], ["CompaWorld", "CompaWorld", true], ["GoldHugo Land", "HugoLand", true] ] },
+    { "name": "Clip del año", "color": "verde", "nominees": [
+      ["PvZ", "Pvz", true, "video", "Clip1.mp4", "Clip1Foto.webp"], ["Aplastar", "Aplastar", false, "video", "Clip2.mp4", "Clip2Foto.webp"],
+      ["FNAF", "Fnaf", false, "video", "Clip3.mp4", "Clip3Foto.webp"], ["Coches", "Coches", true, "video", "Clip4.mp4", "Clip4Foto.webp"],
+      ["Perro", "Perro", true, "video", "Clip5.mp4", "Clip5Foto.webp"], ["Calavera", "Calavera", false, "video", "Clip6.mp4", "Clip6Foto.webp"],
+      ["Explosión", "Explosion", true, "video", "Clip7.mp4", "Clip7Foto.webp"], ["Gnomo", "Gnomo", false, "video", "Clip8.mp4", "Clip8Foto.webp"] ] },
+    { "name": "Juego del año", "color": "lila", "nominees": [
+      ["We Who Are About To Die (Gnomos)", "Gnomos", true, "image", "Gnomos.webp"], ["SpeedRunners", "SpeedRun", true, "image", "Speedrunners2.webp"],
+      ["Minecraft", "Minecraft", false, "image", "Minecraft.webp"], ["SmackDown 2009", "Smackdown", false, "image", "Smackdown2009.webp"],
+      ["PES 6", "Pes", true, "image", "Pes6.webp"], ["FNF Gold", "Fnf", false, "image", "FnfGold.webp"],
+      ["R.E.P.O.", "Repo", true, "image", "Repo.webp"], ["The Mind", "The Mind", false, "image", "TheMind.webp"] ] },
+    { "name": "Audio del año", "color": "lila", "nominees": [
+      ["Fuego", "Fuego", true, "audio", "Audio1.mp3"], ["Madre mía", "Madre mia", true, "audio", "Audio2.mp3"], ["Canción", "Cancion", false, "audio", "Audio3.mp3"],
+      ["Mi primer amor", "Amor", true, "audio", "Audio4.mp3"], ["Facu Migas", "Migas", false, "audio", "Audio5.mp3"], ["Sumar", "Sumar", true, "audio", "Audio6.mp3"],
+      ["Mudos", "Mudos", false, "audio", "Audio7.mp3"], ["Uña", "Uña", false, "audio", "Audio8.mp3"] ] },
+    { "name": "MVP", "color": "dorado", "description": "El mejor del año, en un promedio de todos los ámbitos.", "nominees": [
+      ["Eric", "Eric", true, "image", "Eric.webp"], ["Mario", "Mario", false, "image", "Mario.webp"], ["Lorenzo", "Lorenzo", true, "image", "Lorenzo.webp"],
+      ["GoldHugo", "Hugo", true, "image", "Hugo.webp"], ["Hugofriki", "Hugofriki", false, "image", "Hugofriki.webp"], ["Aarón", "Aaron", false, "image", "Aaron.webp"],
+      ["Alfonso", "Alfonso", false, "image", "Alfonso.webp"], ["Ángel", "Angel", true, "image", "Angel.webp"] ] }
+  ]
+}
