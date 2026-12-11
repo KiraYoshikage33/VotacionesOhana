@@ -24,8 +24,7 @@ for (const f of (await fs.readdir(dir)).sort()) {
   await db.exec(await fs.readFile(path.join(dir, f), 'utf8'));
   console.log('✔ migración', f);
 }
-// Igual que Supabase: anon y authenticated tienen permisos de tabla; lo que protege es RLS
-await db.exec(`grant select, insert, update, delete on all tables in schema public to anon, authenticated;`);
+// Como un proyecto nuevo de Supabase: ningún permiso de tabla salvo los que dan las migraciones
 
 const q = async (sql, params) => (await db.query(sql, params)).rows;
 const one = async (sql, params) => (await q(sql, params))[0];
@@ -62,11 +61,11 @@ console.log('✔ login con código (y normaliza minúsculas/espacios)');
 
 // --- El público no puede leer tablas privadas ---
 for (const t of ['voters', 'ballots', 'ballot_entries', 'editions', 'categories', 'nominees']) {
-  assert.equal((await asAnon(() => q(`select * from ${t}`))).length, 0, `anon no debe ver ${t}`);
+  await asAnon(() => expectError(q(`select * from ${t}`), 'permission denied'));
 }
 const someVoter = await one(`select id from voters limit 1`);
-await asAnon(() => expectError(q(`insert into ballots (edition_id, voter_id, phase) values ($1, $2, 1)`, [ed.id, someVoter.id]), 'row-level security'));
-await asAnon(() => q(`update editions set phase = 'fase1'`));
+await asAnon(() => expectError(q(`insert into ballots (edition_id, voter_id, phase) values ($1, $2, 1)`, [ed.id, someVoter.id]), 'permission denied|row-level security'));
+await asAnon(() => expectError(q(`update editions set phase = 'fase1'`), 'permission denied'));
 assert.equal((await one(`select phase from editions`)).phase, 'cerrada', 'anon no puede abrir la votación');
 console.log('✔ el público no puede leer votantes ni votos');
 
@@ -130,6 +129,14 @@ assert.equal((await q(`select * from ballots`)).length, 0, 'un usuario no admin 
 await db.exec(`set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';`);
 assert.equal((await q(`select * from ballots`)).length, 2, 'el admin ve los votos');
 assert.equal((await q(`select * from voters`)).length, 2);
+// El panel lee y escribe las tablas directamente
+for (const t of ['editions', 'categories', 'nominees', 'voters', 'ballots', 'ballot_entries', 'tiebreaks', 'tiebreak_votes', 'push_subscriptions', 'push_log', 'admins']) await q(`select 1 from ${t} limit 1`);
+await q(`update editions set name = name`);
+await db.exec(`set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000002';`);
+await q(`update editions set name = 'hack'`);
+await db.exec(`reset role`);
+assert.equal((await one(`select count(*)::int n from editions where name = 'hack'`)).n, 0, 'un no admin no puede cambiar ediciones');
+await db.exec(`set role authenticated; set request.jwt.claim.sub = '00000000-0000-0000-0000-000000000001';`);
 await db.exec(`reset role`);
 console.log('✔ solo el administrador puede ver los votos');
 
@@ -203,7 +210,7 @@ console.log('✔ solo el administrador puede ver los votos');
 await asAnon(() => q(`select push_subscribe('https://push.example/1', 'k', 'a', 'UA')`));
 await asAnon(() => q(`select push_subscribe('https://push.example/1', 'k2', 'a2', 'UA')`));
 assert.equal((await one(`select count(*)::int n from push_subscriptions`)).n, 1);
-assert.equal((await asAnon(() => q(`select * from push_subscriptions`))).length, 0);
+await asAnon(() => expectError(q(`select * from push_subscriptions`), 'permission denied'));
 console.log('✔ suscripciones push (el público no puede leerlas)');
 
 const code = await one(`select generate_voter_code() as c`);
