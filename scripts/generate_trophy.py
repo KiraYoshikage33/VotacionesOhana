@@ -18,7 +18,11 @@ from gradio_client import Client, handle_file
 image, out = sys.argv[1], sys.argv[2]
 seed = int(sys.argv[3]) if len(sys.argv) > 3 else 7
 
-client = Client("trellis-community/TRELLIS", hf_token=os.environ.get("HF_TOKEN"), verbose=False)
+token = os.environ.get("HF_TOKEN")
+try:  # gradio_client 2.x llama "token" a lo que antes era "hf_token"
+    client = Client("trellis-community/TRELLIS", token=token, verbose=False)
+except TypeError:
+    client = Client("trellis-community/TRELLIS", hf_token=token, verbose=False)
 client.predict(api_name="/start_session")
 result = client.predict(
     image=handle_file(image),
