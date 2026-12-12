@@ -1,6 +1,6 @@
 // Convierte el modelo 3D generado del trofeo (GLB pesado, solo geometría) en uno ligero para la web:
 // simplifica la malla, se queda con la figura dorada (guarda las medidas de la peana) y comprime con meshopt.
-// Uso: node scripts/build-trophy.mjs ruta/al/modelo.glb [--ratio=0.14] [--rx=0] [--ry=0]
+// Uso: node scripts/build-trophy.mjs ruta/al/modelo.glb [--ratio=0.14] [--smooth=0] [--rx=0] [--ry=0] [--out=public/models/trofeo.glb]
 import { Document, NodeIO } from '@gltf-transform/core';
 import { EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions';
 import { dedup, meshopt, prune, quantize, simplify, weld } from '@gltf-transform/functions';
@@ -12,7 +12,7 @@ const args = process.argv.slice(2);
 const input = args.find((a) => !a.startsWith('--'));
 const opt = (name, def) => Number(args.find((a) => a.startsWith(`--${name}=`))?.split('=')[1] ?? def);
 if (!input) throw new Error('Falta la ruta del GLB');
-const OUT = 'public/models/trofeo.glb';
+const OUT = args.find((a) => a.startsWith('--out='))?.slice(6) ?? 'public/models/trofeo.glb';
 
 await Promise.all([MeshoptSimplifier.ready, MeshoptEncoder.ready]);
 const io = new NodeIO().registerExtensions([EXTMeshoptCompression, KHRMeshQuantization]).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
@@ -52,6 +52,37 @@ for (let i = 0; i < P.length; i++) { lo[i % 3] = Math.min(lo[i % 3], P[i]); hi[i
 const k = 2 / (hi[1] - lo[1]);
 const c = [(hi[0] + lo[0]) / 2, (hi[1] + lo[1]) / 2, (hi[2] + lo[2]) / 2];
 for (let i = 0; i < P.length; i++) P[i] = (P[i] - c[i % 3]) * k;
+
+// Suavizado de Taubin: quita los bultos de la malla generada sin encogerla.
+// Antes se juntan los vértices que están en el mismo sitio (vienen separados por las costuras de la textura).
+const smooth = opt('smooth', 0);
+if (smooth > 0) {
+  const key = new Map(), remap = new Int32Array(P.length / 3), Q = [];
+  for (let i = 0; i < P.length / 3; i++) {
+    const k = `${Math.round(P[i * 3] * 1e5)},${Math.round(P[i * 3 + 1] * 1e5)},${Math.round(P[i * 3 + 2] * 1e5)}`;
+    let j = key.get(k);
+    if (j === undefined) { j = Q.length / 3; key.set(k, j); Q.push(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]); }
+    remap[i] = j;
+  }
+  for (let i = 0; i < I.length; i++) I[i] = remap[I[i]];
+  P.length = 0; P.push(...Q);
+  const n = P.length / 3, nb = Array.from({ length: n }, () => new Set());
+  for (let f = 0; f < I.length; f += 3) {
+    const [a, b, c] = [I[f], I[f + 1], I[f + 2]];
+    nb[a].add(b).add(c); nb[b].add(a).add(c); nb[c].add(a).add(b);
+  }
+  const step = (factor) => {
+    const out = new Float64Array(P.length);
+    for (let i = 0; i < n; i++) {
+      let sx = 0, sy = 0, sz = 0;
+      for (const j of nb[i]) { sx += P[j * 3]; sy += P[j * 3 + 1]; sz += P[j * 3 + 2]; }
+      const m = nb[i].size || 1;
+      for (const [a, s] of [[0, sx], [1, sy], [2, sz]]) out[i * 3 + a] = P[i * 3 + a] + factor * (s / m - P[i * 3 + a]);
+    }
+    for (let i = 0; i < P.length; i++) P[i] = out[i];
+  };
+  for (let it = 0; it < smooth; it++) { step(0.5); step(-0.53); }
+}
 
 const doc = new Document();
 const root = doc.getRoot();

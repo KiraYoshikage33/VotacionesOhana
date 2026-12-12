@@ -77,7 +77,8 @@ export default function Trophy3DScene({ progress, onReady, onError }: Props) {
     const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
     let disposed = false;
     loader.load(
-      '/models/trofeo.glb',
+      // en desarrollo se puede probar otro modelo con ?trofeo=/ruta.glb
+      (import.meta.env.DEV && new URLSearchParams(location.search).get('trofeo')) || '/models/trofeo.glb',
       async (gltf) => {
         if (disposed) return;
         const model = new THREE.Group();
