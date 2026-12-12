@@ -11,6 +11,7 @@ const links = [
   { to: '/#ultima-gala', label: 'Última gala' },
   { to: '/#ganadores', label: 'Ganadores' },
   { to: '/votar', label: 'Votación' },
+  { to: '/museo', label: 'Museo' },
   { to: '/juego', label: 'Juego de cartas' },
   { to: '/#contacto', label: 'Contacto' },
 ];

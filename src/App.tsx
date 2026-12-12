@@ -8,6 +8,7 @@ import { LightboxProvider } from './components/Lightbox';
 const VotePage = lazy(() => import('./pages/vote/VotePage'));
 const TiebreakPage = lazy(() => import('./pages/vote/TiebreakPage'));
 const Game = lazy(() => import('./pages/Game'));
+const Museum = lazy(() => import('./pages/Museum'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const Admin = lazy(() => import('./pages/admin/Admin'));
 
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/votar" element={<VotePage />} />
           <Route path="/desempate" element={<TiebreakPage />} />
           <Route path="/juego" element={<Game />} />
+          <Route path="/museo" element={<Museum />} />
           <Route path="/admin/*" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

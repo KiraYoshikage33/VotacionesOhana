@@ -109,6 +109,34 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* Museo: texto en contorno (como la V del logo), que se rellena con el color de la sala, y focos */
+.museum-outline {
+  color: transparent;
+  -webkit-text-stroke: max(1.5px, 0.022em) rgb(255 255 255 / 0.92);
+}
+.museum-fill {
+  background-image: linear-gradient(var(--fill), var(--fill));
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.museum-beams {
+  background:
+    conic-gradient(from 168deg at 22% -8%, transparent 0deg, rgb(255 255 255 / 0.11) 10deg, transparent 22deg),
+    conic-gradient(from 176deg at 78% -8%, transparent 0deg, rgb(255 255 255 / 0.09) 9deg, transparent 20deg);
+  mask-image: linear-gradient(to bottom, black 20%, transparent);
+  animation: museum-sway 14s ease-in-out infinite alternate;
+  transform-origin: 50% 0;
+}
+@keyframes museum-sway {
+  from {
+    transform: skewX(-4deg);
+  }
+  to {
+    transform: skewX(4deg);
+  }
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

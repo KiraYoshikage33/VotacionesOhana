@@ -9,6 +9,7 @@ const columns = [
     links: [
       { label: 'Acerca de', to: '/#que-son' },
       { label: 'Ganadores', to: '/#ganadores' },
+      { label: 'Museo', to: '/museo' },
       { label: 'Invitaciones', href: easterEgg },
     ],
   },

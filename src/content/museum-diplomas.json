@@ -1,0 +1,246 @@
+{
+  "2022-23": {
+    "ratio": 1.3356,
+    "items": [
+      {
+        "n": 1,
+        "category": "Momento del año"
+      },
+      {
+        "n": 2,
+        "category": "Palabra del año"
+      },
+      {
+        "n": 3,
+        "category": "Frase Hugofriki del año"
+      },
+      {
+        "n": 4,
+        "category": "Evento del año"
+      },
+      {
+        "n": 5,
+        "category": "Serie de videojuegos del año"
+      },
+      {
+        "n": 6,
+        "category": "Kebab del año"
+      },
+      {
+        "n": 7,
+        "category": "Deporte del año"
+      },
+      {
+        "n": 8,
+        "category": "Meme del año"
+      },
+      {
+        "n": 9,
+        "category": "Vídeo del año"
+      },
+      {
+        "n": 10,
+        "category": "Juego revelación del año"
+      },
+      {
+        "n": 11,
+        "category": "Pensamiento abstracto del año"
+      },
+      {
+        "n": 12,
+        "category": "Lugar del año"
+      },
+      {
+        "n": 13,
+        "category": "MVP"
+      }
+    ]
+  },
+  "2023-24": {
+    "ratio": 1.3233,
+    "items": [
+      {
+        "n": 1,
+        "category": "Momento del año"
+      },
+      {
+        "n": 2,
+        "category": "Evento del año"
+      },
+      {
+        "n": 3,
+        "category": "Meme del año"
+      },
+      {
+        "n": 4,
+        "category": "Palabra del año"
+      },
+      {
+        "n": 5,
+        "category": "Kebab del año"
+      },
+      {
+        "n": 6,
+        "category": "Vídeo del año"
+      },
+      {
+        "n": 7,
+        "category": "Foto del año"
+      },
+      {
+        "n": 8,
+        "category": "Lugar del año"
+      },
+      {
+        "n": 9,
+        "category": "Sonido Hugofriki del año"
+      },
+      {
+        "n": 10,
+        "category": "MVP"
+      }
+    ]
+  },
+  "2024-25": {
+    "ratio": 1.4144,
+    "items": [
+      {
+        "n": 1,
+        "category": "Momento del año"
+      },
+      {
+        "n": 2,
+        "category": "Evento del año"
+      },
+      {
+        "n": 3,
+        "category": "Meme del año"
+      },
+      {
+        "n": 4,
+        "category": "Palabra del año"
+      },
+      {
+        "n": 5,
+        "category": "Kebab del año"
+      },
+      {
+        "n": 6,
+        "category": "Vídeo del año"
+      },
+      {
+        "n": 7,
+        "category": "Foto del año"
+      },
+      {
+        "n": 8,
+        "category": "Lugar del año"
+      },
+      {
+        "n": 9,
+        "category": "Cosa Hugofriki del año"
+      },
+      {
+        "n": 10,
+        "category": "Hueveada del año"
+      },
+      {
+        "n": 11,
+        "category": "Mensaje del año"
+      },
+      {
+        "n": 12,
+        "category": "Sticker del año"
+      },
+      {
+        "n": 13,
+        "category": "Server del año"
+      },
+      {
+        "n": 14,
+        "category": "Clip del año"
+      },
+      {
+        "n": 15,
+        "category": "Audio del año"
+      },
+      {
+        "n": 16,
+        "category": "MVP"
+      }
+    ]
+  },
+  "2025-26": {
+    "ratio": 1.4144,
+    "items": [
+      {
+        "n": 1,
+        "category": "Momento del año"
+      },
+      {
+        "n": 2,
+        "category": "Evento del año"
+      },
+      {
+        "n": 3,
+        "category": "Meme del año"
+      },
+      {
+        "n": 4,
+        "category": "Palabra del año"
+      },
+      {
+        "n": 5,
+        "category": "Kebab del año"
+      },
+      {
+        "n": 6,
+        "category": "Vídeo del año"
+      },
+      {
+        "n": 7,
+        "category": "Foto del año"
+      },
+      {
+        "n": 8,
+        "category": "Lugar del año"
+      },
+      {
+        "n": 9,
+        "category": "Huevo del año"
+      },
+      {
+        "n": 10,
+        "category": "Hueveada del año"
+      },
+      {
+        "n": 11,
+        "category": "Mensaje del año"
+      },
+      {
+        "n": 12,
+        "category": "Sticker del año"
+      },
+      {
+        "n": 13,
+        "category": "Server del año"
+      },
+      {
+        "n": 14,
+        "category": "Clip del año"
+      },
+      {
+        "n": 15,
+        "category": "Juego del año"
+      },
+      {
+        "n": 16,
+        "category": "Audio del año"
+      },
+      {
+        "n": 17,
+        "category": "MVP"
+      }
+    ]
+  }
+}
