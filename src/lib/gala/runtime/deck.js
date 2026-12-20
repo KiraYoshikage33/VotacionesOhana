@@ -140,7 +140,6 @@
       '<div class="counter up" style="animation-delay:.25s">CATEGORÍA<br><b>' + pad(s.i + 1) + '</b> / ' + pad(D.cats.length) + '</div>' +
       '<div class="hdr up" style="animation-delay:.1s"><div class="word bebas">OHANA</div>' + logo(false) + '<div class="word bebas">' + esc(D.year) + '</div></div>' +
       '<div class="title bebas up" style="animation-delay:.35s"><span class="stroke' + (name.length > 20 ? ' long' : '') + '">' + esc(name) + '</span></div>' +
-      (c.desc ? '<div class="desc fade" style="animation-delay:1.2s">' + esc(c.desc) + '</div>' : '') +
       '<div class="cards' + (many ? ' many' : '') + '">' +
       c.fin
         .map(function (n, i) {

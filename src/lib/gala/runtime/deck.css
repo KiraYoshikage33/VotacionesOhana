@@ -350,10 +350,18 @@ canvas.layer {
   top: 38px;
   left: 0;
   right: 0;
-  display: flex;
+  /* Columnas laterales iguales: el logo queda justo en el eje, el mismo que el título de la categoría */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: center;
-  gap: 56px;
+  column-gap: 56px;
+}
+.hdr .word:first-child {
+  justify-self: end;
+  margin-right: -0.03em; /* el espaciado de letras deja hueco tras la última */
+}
+.hdr .word:last-child {
+  justify-self: start;
 }
 .hdr .word {
   font-size: 128px;
@@ -387,6 +395,7 @@ canvas.layer {
   font-size: 158px;
   line-height: 1;
   letter-spacing: 0.035em;
+  text-indent: 0.035em; /* compensa el hueco que deja el espaciado tras la última letra */
   white-space: nowrap;
 }
 .title .stroke {

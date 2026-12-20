@@ -147,3 +147,41 @@ export async function submitTiebreak(code: string, tiebreakId: string, nomineeId
   const { error } = await supabase.rpc('submit_tiebreak', { p_code: code, p_tiebreak: tiebreakId, p_nominees: nomineeIds });
   if (error) rpcError(error);
 }
+
+// ------------------------------------------------------------------ juego de parejas
+export interface GameScore {
+  name: string;
+  ms: number;
+  moves: number;
+  created_at: string;
+}
+
+const DEMO_SCORES = 'ohana:demo-scores';
+
+/** La mejor marca de cada jugador, de más rápido a más lento. */
+export async function getGameTop(pairs: number, limit = 10): Promise<GameScore[]> {
+  if (isDemo) {
+    const all: (GameScore & { pairs: number })[] = JSON.parse(localStorage.getItem(DEMO_SCORES) ?? '[]');
+    const best = new Map<string, GameScore>();
+    for (const s of all.filter((x) => x.pairs === pairs).sort((a, b) => a.ms - b.ms || a.moves - b.moves))
+      if (!best.has(s.name.toLowerCase())) best.set(s.name.toLowerCase(), s);
+    return [...best.values()].slice(0, limit);
+  }
+  const { data, error } = await supabase.rpc('game_top', { p_pairs: pairs, p_limit: limit });
+  if (error) throw new ApiError('network');
+  return (data as GameScore[]) ?? [];
+}
+
+/** Guarda una partida y devuelve el puesto del jugador en el ranking. */
+export async function submitGameScore(name: string, ms: number, moves: number, pairs: number): Promise<number> {
+  if (isDemo) {
+    const all = JSON.parse(localStorage.getItem(DEMO_SCORES) ?? '[]');
+    all.push({ name, ms, moves, pairs, created_at: new Date().toISOString() });
+    localStorage.setItem(DEMO_SCORES, JSON.stringify(all));
+    const top = await getGameTop(pairs, 50);
+    return top.findIndex((s) => s.name.toLowerCase() === name.toLowerCase()) + 1;
+  }
+  const { data, error } = await supabase.rpc('submit_game_score', { p_name: name, p_ms: ms, p_moves: moves, p_pairs: pairs });
+  if (error) throw new Error(error.message?.includes('Espera') ? 'Espera un momento antes de volver a guardar' : error.message?.includes('nombre') ? error.message : 'No se ha podido guardar');
+  return data as number;
+}
